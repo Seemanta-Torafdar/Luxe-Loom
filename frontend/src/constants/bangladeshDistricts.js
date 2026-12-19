@@ -1,0 +1,57 @@
+export const BANGLADESH_DISTRICTS = [
+  'Dhaka',
+  'Chattogram',
+  'Gazipur',
+  'Narayanganj',
+  'Sylhet',
+  'Rajshahi',
+  'Khulna',
+  'Cumilla',
+  'Rangpur',
+  'Mymensingh',
+  'Barishal',
+  "Cox's Bazar",
+  'Bogura',
+  'Jashore',
+  'Savars / Ashulia',
+  'Tangail',
+  'Narsingdi',
+  'Feni',
+  'Dinajpur',
+  'Kushtia',
+  'Pabna',
+  'Noakhali',
+];
+
+export const PAYMENT_METHODS = [
+  {
+    id: 'bkash',
+    name: 'bKash Mobile Wallet',
+    subtitle: 'Instant verification via Merchant Pay',
+    badge: 'Most Popular',
+  },
+  {
+    id: 'nagad',
+    name: 'Nagad',
+    subtitle: 'Zero extra gateway fee on orders over ৳3,000',
+    badge: 'Fast',
+  },
+  {
+    id: 'card',
+    name: 'Visa / Mastercard / SSLCommerz',
+    subtitle: 'Local & international debit/credit cards',
+    badge: 'Secured',
+  },
+  {
+    id: 'rocket',
+    name: 'DBBL Rocket',
+    subtitle: 'Direct mobile banking checkout',
+    badge: null,
+  },
+  {
+    id: 'cod',
+    name: 'Cash on Delivery (COD)',
+    subtitle: 'Pay upon arrival in Dhaka Metro & major hubs',
+    badge: 'Dhaka & Hubs',
+  },
+];

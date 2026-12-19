@@ -40,14 +40,14 @@ export function MobileDrawer({ open, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[70] bg-forest/50 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[70] bg-forest/50 backdrop-blur-sm"
           />
           <motion.aside
             initial={{ x: '-100%' }}
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="fixed inset-y-0 left-0 z-[80] flex w-[84vw] max-w-xs flex-col bg-white shadow-elevated lg:hidden"
+            className="fixed inset-y-0 left-0 z-[80] flex w-[84vw] max-w-xs flex-col bg-white shadow-elevated"
           >
             <div className="flex items-center justify-between border-b border-borderGray px-5 py-4 bg-ivory/70">
               <Link to="/" onClick={onClose} className="flex items-center gap-2.5">

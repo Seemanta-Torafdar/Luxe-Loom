@@ -82,7 +82,7 @@ export function LiquidShowreel() {
     <div className="relative">
       {/* Scroll-Pinned Expanding Showreel */}
       <section ref={reelRef} className="relative h-[125svh] bg-white" aria-label="Import Showreel">
-        <div className="sticky top-16 lg:top-[112px] flex h-[72svh] min-h-[420px] max-h-[640px] items-center justify-center overflow-hidden">
+        <div className="sticky top-16 sm:top-[76px] flex h-[72svh] min-h-[420px] max-h-[640px] items-center justify-center overflow-hidden">
           <div
             ref={cardRef}
             className="relative h-full w-full overflow-hidden bg-forest"

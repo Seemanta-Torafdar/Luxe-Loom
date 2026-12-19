@@ -62,7 +62,7 @@ export function SearchBar({ className, placeholder = 'Search China products, sil
             setOpen(true);
           }}
           placeholder={placeholder}
-          className="h-11 w-full rounded-xl border border-borderGray bg-softGray/70 pl-10 pr-20 text-sm text-charcoal transition-all placeholder:text-charcoal/45 focus:border-emeraldBrand focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20"
+          className="h-11 w-full rounded-xl border border-borderGray/80 bg-white/75 backdrop-blur-sm pl-10 pr-20 text-sm text-charcoal transition-all placeholder:text-charcoal/50 focus:border-emeraldBrand focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20"
         />
         {query && (
           <button

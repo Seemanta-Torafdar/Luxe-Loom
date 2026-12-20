@@ -44,14 +44,25 @@ export function ProductCard({ product, className }) {
         className
       )}
     >
-      {/* Image Container */}
+      {/* Image Container with Dual-Image Hover Swap */}
       <Link to={`/products/${product.id}`} className="relative aspect-square overflow-hidden bg-ivory">
         <img
           src={product.images?.[0]}
           alt={product.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
+          className={cn(
+            'h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.08]',
+            product.images?.[1] ? 'group-hover:opacity-0' : ''
+          )}
         />
+        {product.images?.[1] && (
+          <img
+            src={product.images[1]}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 scale-105 transition-all duration-700 ease-out group-hover:opacity-100 group-hover:scale-[1.08]"
+          />
+        )}
 
         {/* Subtle bottom gradient reveal on hover */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
@@ -101,7 +112,7 @@ export function ProductCard({ product, className }) {
           </h3>
         </Link>
 
-        <div className="mt-2.5">
+        <div className="mt-2 flex items-center justify-between gap-2">
           <PriceDisplay
             chinaPriceCny={product.chinaPriceCny}
             shippingBdt={product.shippingBdt}
@@ -109,6 +120,17 @@ export function ProductCard({ product, className }) {
             originalCnyPrice={product.originalCnyPrice}
             size="sm"
           />
+          {product.colors?.length > 0 && (
+            <div className="flex items-center -space-x-1 shrink-0" title="Available colors">
+              {product.colors.slice(0, 3).map((c) => (
+                <span
+                  key={c.name}
+                  className="h-3.5 w-3.5 rounded-full border border-white ring-1 ring-black/10"
+                  style={{ backgroundColor: c.hex }}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="mt-2.5">

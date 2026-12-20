@@ -89,17 +89,17 @@ const STYLES = `
 .dlr-content {
   position:relative; z-index:10; margin:0 auto; display:flex; flex-direction:column;
   min-height:100svh; width:100%; max-width:1440px; touch-action:pan-y;
-  padding:calc(64px + clamp(16px,2.2cqw,28px)) clamp(20px,3.6cqw,56px) 88px;
+  padding:calc(72px + clamp(14px,2cqw,24px)) clamp(20px,3.6cqw,56px) 88px;
 }
 @media (min-width:640px) {
-  .dlr-content { padding-top:calc(72px + clamp(18px,2.4cqw,32px)); }
+  .dlr-content { padding-top:calc(82px + clamp(16px,2.2cqw,28px)); }
 }
 @media (min-width:1024px) {
   .dlr-content { padding-bottom:clamp(28px,3.4cqw,48px); }
 }
 .dlr-heading {
-  margin:clamp(14px,2cqw,28px) 0 0; align-self:flex-start;
-  font-size:clamp(2.75rem,6.6vw,6.8rem); line-height:.92; font-weight:700; letter-spacing:-.045em;
+  margin:clamp(12px,1.8cqw,24px) 0 0; align-self:flex-start;
+  font-size:clamp(2.5rem,5.2vw,5.4rem); line-height:.94; font-weight:700; letter-spacing:-.045em;
   filter:drop-shadow(0 1px 0 rgba(255,255,255,0.6));
 }
 .dlr-line { display:block; }
@@ -318,6 +318,7 @@ export function DaylightRevealHero({
   secondaryCtaLabel = "",
   secondaryCtaHref = "/request-product",
   highlights = [],
+  rightSlot = null,
   revealRadius = 1.25,
   className = "",
 } = {}) {
@@ -695,66 +696,76 @@ export function DaylightRevealHero({
 
       {/* Foreground Content */}
       <div className="dlr-content">
-        <div>
-          {badgeText && (
-            <motion.div
-              {...rise(0.02, { opacity: 0, y: 10 })}
-              className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-forest backdrop-blur-md shadow-sm"
-            >
-              <span className="h-2 w-2 rounded-full bg-tangerine animate-pulse" />
-              <span>{badgeText}</span>
-            </motion.div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-center gap-6 lg:gap-8 my-auto pt-3 sm:pt-5">
+          <div className={rightSlot ? "lg:col-span-7" : "lg:col-span-12"}>
+            <div>
+              {badgeText && (
+                <motion.div
+                  {...rise(0.02, { opacity: 0, y: 10 })}
+                  className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/85 px-3.5 py-1.5 text-[11px] font-semibold text-forest backdrop-blur-md shadow-sm"
+                >
+                  <span className="h-2 w-2 rounded-full bg-tangerine animate-pulse" />
+                  <span>{badgeText}</span>
+                </motion.div>
+              )}
+            </div>
+
+            <h1 className="dlr-heading" style={{ fontFamily: SANS }}>
+              {headline.map((line, lineIdx) => {
+                const perch = PERCHED.find((p) => p.line === lineIdx);
+                const delay = 0.08 + lineIdx * 0.12;
+                const accentClass = lineIdx === headline.length - 1 ? " dlr-line-accent" : "";
+
+                if (!perch || !line.length) {
+                  return (
+                    <motion.span
+                      key={lineIdx}
+                      className={`dlr-line${accentClass}`}
+                      {...rise(delay, { opacity: 0, y: 24 })}
+                    >
+                      <span className="dlr-ink">{line}</span>
+                    </motion.span>
+                  );
+                }
+
+                const pos = Math.min(perch.at, line.length - 1);
+                const before = line.slice(0, pos);
+                const targetChar = line[pos];
+                const after = line.slice(pos + 1);
+
+                return (
+                  <motion.span
+                    key={lineIdx}
+                    className={`dlr-line${accentClass}`}
+                    {...rise(delay, { opacity: 0, y: 24 })}
+                  >
+                    {before && <span className="dlr-ink">{before}</span>}
+                    <span className="dlr-relative">
+                      <span className="dlr-ink">{targetChar}</span>
+                      <Perched {...perch} delay={delay + 0.15} rise={rise} />
+                    </span>
+                    {after && <span className="dlr-ink">{after}</span>}
+                  </motion.span>
+                );
+              })}
+            </h1>
+
+            {description && (
+              <motion.p
+                {...rise(0.32, { opacity: 0, y: 16 })}
+                className="dlr-subtitle"
+              >
+                {description}
+              </motion.p>
+            )}
+          </div>
+
+          {rightSlot && (
+            <div className="lg:col-span-5 flex flex-col justify-center">
+              {rightSlot}
+            </div>
           )}
         </div>
-
-        <h1 className="dlr-heading" style={{ fontFamily: SANS }}>
-          {headline.map((line, lineIdx) => {
-            const perch = PERCHED.find((p) => p.line === lineIdx);
-            const delay = 0.08 + lineIdx * 0.12;
-            const accentClass = lineIdx === headline.length - 1 ? " dlr-line-accent" : "";
-
-            if (!perch || !line.length) {
-              return (
-                <motion.span
-                  key={lineIdx}
-                  className={`dlr-line${accentClass}`}
-                  {...rise(delay, { opacity: 0, y: 24 })}
-                >
-                  <span className="dlr-ink">{line}</span>
-                </motion.span>
-              );
-            }
-
-            const pos = Math.min(perch.at, line.length - 1);
-            const before = line.slice(0, pos);
-            const targetChar = line[pos];
-            const after = line.slice(pos + 1);
-
-            return (
-              <motion.span
-                key={lineIdx}
-                className={`dlr-line${accentClass}`}
-                {...rise(delay, { opacity: 0, y: 24 })}
-              >
-                {before && <span className="dlr-ink">{before}</span>}
-                <span className="dlr-relative">
-                  <span className="dlr-ink">{targetChar}</span>
-                  <Perched {...perch} delay={delay + 0.15} rise={rise} />
-                </span>
-                {after && <span className="dlr-ink">{after}</span>}
-              </motion.span>
-            );
-          })}
-        </h1>
-
-        {description && (
-          <motion.p
-            {...rise(0.32, { opacity: 0, y: 16 })}
-            className="dlr-subtitle"
-          >
-            {description}
-          </motion.p>
-        )}
 
         <div className="dlr-footer-row">
           {highlights.length > 0 && (

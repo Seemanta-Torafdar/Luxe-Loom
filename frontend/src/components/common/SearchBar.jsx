@@ -6,7 +6,12 @@ import { useStore } from '@/hooks';
 import { formatBdt, calculateImportBreakdown } from '@/utils/currency';
 import { cn } from '@/utils/cn';
 
-export function SearchBar({ className, placeholder = 'Search China products, silk, electronics, 1688 URL...', onSubmitted }) {
+export function SearchBar({
+  className,
+  inputClassName,
+  placeholder = 'Search China products, silk, electronics, 1688 URL...',
+  onSubmitted,
+}) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const { products, currency } = useStore();
@@ -62,7 +67,10 @@ export function SearchBar({ className, placeholder = 'Search China products, sil
             setOpen(true);
           }}
           placeholder={placeholder}
-          className="h-11 w-full rounded-xl border border-borderGray/80 bg-white/75 backdrop-blur-sm pl-10 pr-20 text-sm text-charcoal transition-all placeholder:text-charcoal/50 focus:border-emeraldBrand focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20"
+          className={cn(
+            'h-11 w-full rounded-xl border border-borderGray/80 bg-white/75 backdrop-blur-sm pl-10 pr-20 text-sm text-charcoal transition-all placeholder:text-charcoal/50 focus:border-emeraldBrand focus:bg-white focus:outline-none focus:ring-2 focus:ring-emeraldBrand/20',
+            inputClassName
+          )}
         />
         {query && (
           <button

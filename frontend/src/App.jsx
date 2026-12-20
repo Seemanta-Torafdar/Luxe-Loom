@@ -5,6 +5,7 @@ import { StoreProvider } from '@/context/StoreContext';
 import { CartProvider } from '@/context/CartContext';
 import { WishlistProvider } from '@/context/WishlistContext';
 import { AuthProvider } from '@/context/AuthContext';
+import { ShowcaseProvider } from '@/context/ShowcaseContext';
 import { AppRoutes } from '@/routes/AppRoutes';
 
 export default function App() {
@@ -16,7 +17,9 @@ export default function App() {
             <AuthProvider>
               <WishlistProvider>
                 <CartProvider>
-                  <AppRoutes />
+                  <ShowcaseProvider>
+                    <AppRoutes />
+                  </ShowcaseProvider>
                 </CartProvider>
               </WishlistProvider>
             </AuthProvider>

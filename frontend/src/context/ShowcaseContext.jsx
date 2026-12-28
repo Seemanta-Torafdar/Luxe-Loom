@@ -35,6 +35,7 @@ export function ShowcaseProvider({ children }) {
   const [closeWallSignal, setCloseWallSignal] = useState(0);
   const [focusWallSignal, setFocusWallSignal] = useState(null);
   const [toastItem, setToastItem] = useState(null);
+  const [ambientTint, setAmbientTint] = useState(null);
   const busyRef = useRef(false);
   const viewRef = useRef('wall');
   const timerIds = useRef([]);
@@ -150,6 +151,8 @@ export function ShowcaseProvider({ children }) {
         closeWallSignal,
         focusWallSignal,
         toastItem,
+        ambientTint,
+        setAmbientTint,
         openCounter,
         closeCounter,
         openCounterCheckout,

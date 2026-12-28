@@ -168,6 +168,19 @@ export function getSizeOptionSummary(product, size, selectedColor) {
   return resolveProductVariant(product, size, selectedColor);
 }
 
+// Keeps light studio shades (e.g., Warm Ivory, Pearl Gold) rich enough for backdrop & wordmark tints
+const LIGHT_TINT_OVERRIDES = {
+  '#F7F5EF': '#C2AD88',
+  '#E9E2D0': '#C6A86E',
+  '#DDD6C7': '#BCA682',
+  '#8EB2A4': '#5A8D7B',
+};
+
+export function getShowcaseTint(hex = '#183D35') {
+  const upper = String(hex).toUpperCase();
+  return LIGHT_TINT_OVERRIDES[upper] || hex;
+}
+
 /**
  * Returns per-color summary (preview image, CNY delta, stock) for interactive color swatches.
  */

@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, Menu, Search, User, X } from 'lucide-react';
-import { useAuth, useCart, useWishlist } from '@/hooks';
+import { useAuth, useCart, useStore, useWishlist } from '@/hooks';
 import { useShowcase } from '@/context/ShowcaseContext';
+import { getShowcaseTint } from '@/utils/variants';
 import { SearchBar } from '@/components/common/SearchBar';
 import { MobileDrawer } from '@/components/navigation/MobileNavigation';
 
@@ -12,11 +13,21 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const { products } = useStore();
   const { wishlistIds } = useWishlist();
   const { totals } = useCart();
   const { isAuthenticated, user } = useAuth();
-  const { view, openCounter, closeCounter } = useShowcase();
+  const { view, ambientTint, openCounter, closeCounter } = useShowcase();
   const isHome = pathname === '/';
+
+  // Match active product colorway tint immediately (works cleanly on SSR & during swatch switches)
+  const productMatch = !isHome ? pathname.match(/^\/products\/([^/]+)$/) : null;
+  const matchedProduct = productMatch
+    ? products.find((p) => p.id === productMatch[1] || p.slug === productMatch[1])
+    : null;
+  const headerTint = matchedProduct
+    ? ambientTint || getShowcaseTint(matchedProduct.colors?.[0]?.hex || '#183D35')
+    : null;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -33,8 +44,20 @@ export function Header() {
     <>
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
-          isHome ? '-mb-[60px] sm:-mb-[66px] pt-2.5 sm:pt-3' : 'py-2 bg-[#FAF7F2]/90 border-b border-forest/10 backdrop-blur-md'
+          isHome
+            ? '-mb-[60px] sm:-mb-[66px] pt-2.5 sm:pt-3'
+            : headerTint
+            ? 'py-2 backdrop-blur-md'
+            : 'py-2 bg-[#FAF7F2]/90 border-b border-forest/10 backdrop-blur-md'
         }`}
+        style={
+          headerTint
+            ? {
+                backgroundColor: `color-mix(in oklab, color-mix(in oklab, ${headerTint} 16%, color-mix(in oklab, #183d35 3%, #faf7f2)) ${scrolled ? '92%' : '100%'}, transparent)`,
+                transition: 'background-color 0.8s ease',
+              }
+            : undefined
+        }
       >
         <div className={isHome ? 'sk-header-shell sk-header-shell--home' : 'sk-header-shell'}>
           <div
@@ -43,6 +66,15 @@ export function Header() {
                 ? 'border-forest/15 bg-white/92 backdrop-blur-xl shadow-[0_14px_34px_-16px_rgba(24,61,53,0.28)]'
                 : 'border-forest/14 bg-white/82 backdrop-blur-md shadow-[0_12px_28px_-14px_rgba(24,61,53,0.22)]'
             }`}
+            style={
+              headerTint
+                ? {
+                    backgroundColor: `color-mix(in oklab, ${headerTint} 10%, rgba(255,255,255,${scrolled || searchOpen ? '0.92' : '0.84'}))`,
+                    borderColor: `color-mix(in oklab, ${headerTint} 26%, rgba(24,61,53,0.12))`,
+                    transition: 'background-color 0.8s ease, border-color 0.8s ease',
+                  }
+                : undefined
+            }
           >
             {/* Left: Menu + Aligned Brand Lockup */}
             <div className="flex items-center gap-2 shrink-0 min-w-0">

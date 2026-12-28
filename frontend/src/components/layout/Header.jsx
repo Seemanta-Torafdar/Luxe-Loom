@@ -84,7 +84,7 @@ export function Header() {
                 ? [
                     ['#sk-lineup', 'Lineup', false],
                     ['#sk-workflow', 'Workflow', false],
-                    ['#import-calculator', 'Calculator', false],
+                    ['#sk-lookbook', 'Lookbook', false],
                     ['/products', 'Catalog', true],
                   ]
                 : [

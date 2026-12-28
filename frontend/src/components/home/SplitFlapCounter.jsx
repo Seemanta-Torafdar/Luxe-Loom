@@ -536,7 +536,7 @@ export function SplitFlapCounter({
                 image={items[0]?.image || '/images/silk-scarf.jpg'}
                 variant="dark"
                 onToggle={handlePlaceOrder}
-                className="w-[12.5rem]"
+                className="w-[11.25rem]"
               />
             </div>
           </div>

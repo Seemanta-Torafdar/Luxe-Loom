@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, MapPin, Phone, Send, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Phone, Send } from 'lucide-react';
 import { BRAND } from '@/constants/brand';
 import { useToast } from '@/hooks';
 import { Button } from '@/components/ui/button';
@@ -143,26 +143,6 @@ export function Footer() {
 
       {/* Molten Ink Interactive Sign-Off Band */}
       <LiquidFooterBanner />
-
-      {/* Bottom Legal & Payment Badges */}
-      <div className="border-t border-white/10 bg-emeraldBrand-900/50">
-        <div className="container py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/65">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-tangerine" />
-            <span>© {new Date().getFullYear()} Luxe & Loom Cross-Border Commerce Ltd. Dhaka & Guangzhou.</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {['bKash', 'Nagad', 'Rocket', 'Visa / MasterCard', 'Cash on Delivery'].map((pm) => (
-              <span
-                key={pm}
-                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/85"
-              >
-                {pm}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
     </footer>
   );
 }

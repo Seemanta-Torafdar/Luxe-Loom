@@ -46,6 +46,51 @@ export const INITIAL_PRODUCTS = [
       { label: 'Weight', value: '140g (Including signature gift box)' },
       { label: 'QC Check', value: 'Weave density & colorfastness verified in Guangzhou' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Primary Emerald': {
+          image: '/images/silk-scarf.jpg',
+          skuCode: 'PE',
+          stock: 42,
+          finishNote: 'Hangzhou Signature Emerald & Botanical Ivory Trim',
+        },
+        'Warm Ivory': {
+          image: '/images/variants/silk-scarf-ivory.jpg',
+          skuCode: 'WI',
+          stock: 28,
+          finishNote: 'Luminous Pearl Ivory Twill with Sage-Gold Trim',
+        },
+        'Tangerine Gold': {
+          image: '/images/variants/silk-scarf-tangerine.jpg',
+          skuCode: 'TG',
+          chinaDeltaCny: 10,
+          stock: 15,
+          finishNote: 'Limited Harvest Saffron-Gold Dye Edition',
+        },
+      },
+      sizePricing: {
+        '90 × 90 cm': {
+          skuCode: '90',
+          chinaPriceCny: 120,
+          originalCnyPrice: 148,
+          shippingBdt: 300,
+          serviceChargeBdt: 200,
+          estimatedDelivery: '7–10 Days (Air Express)',
+          measurement: '90 × 90 cm Classic Neck & Shoulder Square (140g)',
+        },
+        '110 × 110 cm': {
+          skuCode: '110',
+          chinaPriceCny: 155,
+          originalCnyPrice: 190,
+          shippingBdt: 320,
+          serviceChargeBdt: 210,
+          estimatedDelivery: '7–10 Days (Air Express)',
+          stockDelta: -6,
+          measurement: '110 × 110 cm Oversized Wrap & Hijab Drape (185g)',
+          specs: [{ label: 'Weight', value: '185g Oversized Drape + Gift Box' }],
+        },
+      },
+    },
   },
   {
     id: 'll-102',
@@ -94,6 +139,39 @@ export const INITIAL_PRODUCTS = [
       { label: 'Connectivity', value: 'Bluetooth 5.4 Multipoint + 3.5mm Lossless' },
       { label: 'Origin Hub', value: 'Shenzhen, Guangdong, China' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Deep Forest': {
+          image: '/images/anc-headphones.jpg',
+          skuCode: 'DF',
+          stock: 24,
+          finishNote: 'Matte Anodized Deep Forest with Champagne Yokes',
+        },
+        'Charcoal Slate': {
+          image: '/images/variants/anc-headphones-charcoal.jpg',
+          skuCode: 'CS',
+          stock: 19,
+          finishNote: 'Matte Charcoal Slate with Titanium Yokes',
+        },
+        'Warm Sand': {
+          image: '/images/variants/anc-headphones-sand.jpg',
+          skuCode: 'WS',
+          chinaDeltaCny: 20,
+          stock: 8,
+          finishNote: 'Champagne Oat Collector Edition + Hard Linen Case',
+        },
+      },
+      sizePricing: {
+        'Standard Fit': {
+          skuCode: 'STD',
+          chinaPriceCny: 420,
+          originalCnyPrice: 499,
+          shippingBdt: 380,
+          serviceChargeBdt: 250,
+          measurement: 'Adjustable Memory-Protein Headband (265g)',
+        },
+      },
+    },
   },
   {
     id: 'll-103',
@@ -140,6 +218,44 @@ export const INITIAL_PRODUCTS = [
       { label: 'Packaging', value: 'Export foam armor + presentation box' },
       { label: 'Origin Hub', value: 'Jingdezhen, Jiangxi, China' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Celadon Emerald': {
+          image: '/images/ceramic-teaset.jpg',
+          skuCode: 'CE',
+          stock: 18,
+          finishNote: 'Deep Longquan Emerald Mineral Glaze',
+        },
+        'Jade Mist': {
+          image: '/images/variants/ceramic-teaset-mist.jpg',
+          skuCode: 'JM',
+          stock: 11,
+          finishNote: 'Translucent Pale Jade Mist Kiln Glaze',
+        },
+      },
+      sizePricing: {
+        'Teapot + 2 Cups + Tray': {
+          skuCode: '2C',
+          chinaPriceCny: 260,
+          originalCnyPrice: 310,
+          shippingBdt: 420,
+          serviceChargeBdt: 220,
+          measurement: '180ml Teapot + 2 × 55ml Cups + 29 × 19 cm Tray',
+        },
+        'Teapot + 4 Cups + Tray': {
+          skuCode: '4C',
+          chinaPriceCny: 330,
+          originalCnyPrice: 395,
+          shippingBdt: 490,
+          serviceChargeBdt: 240,
+          stockDelta: -5,
+          measurement: '220ml Teapot + 4 × 55ml Cups + 34 × 22 cm Hosting Tray',
+          specs: [
+            { label: 'Included Pieces', value: '220ml Teapot, 4 Cups (55ml), Hosting Tray' },
+          ],
+        },
+      },
+    },
   },
   {
     id: 'll-104',
@@ -187,6 +303,48 @@ export const INITIAL_PRODUCTS = [
       { label: 'Dimensions', value: '36 × 27 × 13 cm (Medium)' },
       { label: 'Origin Hub', value: 'Guangzhou, Guangdong, China' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Cognac Tangerine': {
+          image: '/images/leather-tote.jpg',
+          skuCode: 'CT',
+          stock: 15,
+          finishNote: 'Vegetable-Tanned Warm Cognac Pebbled Grain',
+        },
+        'Deep Forest': {
+          image: '/images/variants/leather-tote-forest.jpg',
+          skuCode: 'DF',
+          stock: 11,
+          finishNote: 'Atelier Deep Forest Emerald Pebbled Hide',
+        },
+        'Obsidian Charcoal': {
+          image: '/images/variants/leather-tote-charcoal.jpg',
+          skuCode: 'OC',
+          stock: 6,
+          finishNote: 'Satin-Matte Obsidian Charcoal Cowhide',
+        },
+      },
+      sizePricing: {
+        'Medium (13" Laptop)': {
+          skuCode: 'M13',
+          chinaPriceCny: 385,
+          originalCnyPrice: 460,
+          shippingBdt: 390,
+          serviceChargeBdt: 250,
+          measurement: '36 × 27 × 13 cm · Fits 13–14" Laptop (780g)',
+        },
+        'Large (15" Laptop)': {
+          skuCode: 'L15',
+          chinaPriceCny: 445,
+          originalCnyPrice: 530,
+          shippingBdt: 450,
+          serviceChargeBdt: 270,
+          stockDelta: -3,
+          measurement: '41 × 30 × 15 cm · Fits 15–16" MacBook Pro (940g)',
+          specs: [{ label: 'Dimensions', value: '41 × 30 × 15 cm (Large 15" Workstation)' }],
+        },
+      },
+    },
   },
   {
     id: 'll-105',
@@ -233,6 +391,33 @@ export const INITIAL_PRODUCTS = [
       { label: 'Compatibility', value: 'Ground Coffee + Standard Capsules' },
       { label: 'Weight', value: '670g Anodized Aluminum Body' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Matte Charcoal': {
+          image: '/images/portable-espresso.jpg',
+          skuCode: 'MC',
+          stock: 31,
+          finishNote: 'Anodized Obsidian Charcoal with Brushed Brass Trim',
+        },
+        'Deep Forest': {
+          image: '/images/variants/portable-espresso-forest.jpg',
+          skuCode: 'DF',
+          chinaDeltaCny: 10,
+          stock: 14,
+          finishNote: 'Emerald Architectural Finish with Brushed Brass Trim',
+        },
+      },
+      sizePricing: {
+        '7500mAh USB-C Edition': {
+          skuCode: '7500',
+          chinaPriceCny: 290,
+          originalCnyPrice: 340,
+          shippingBdt: 350,
+          serviceChargeBdt: 200,
+          measurement: '22.5 × 7.5 cm · 5–6 Hot Extractions per Charge',
+        },
+      },
+    },
   },
   {
     id: 'll-106',
@@ -278,6 +463,68 @@ export const INITIAL_PRODUCTS = [
       { label: 'Lining', value: 'Breathable Bemberg Cupro half-lining' },
       { label: 'Care', value: 'Gentle cold steam or dry clean' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Deep Forest': {
+          image: '/images/trench-blazer.jpg',
+          skuCode: 'DF',
+          stock: 22,
+          finishNote: 'Botanical Deep Forest Dyed Flax Linen · Dark Horn Buttons',
+        },
+        'Warm Ivory': {
+          image: '/images/variants/trench-blazer-ivory.jpg',
+          skuCode: 'WI',
+          chinaDeltaCny: 10,
+          stock: 16,
+          finishNote: 'Natural Cream Warm Ivory Weave · Tortoise Horn Buttons',
+        },
+      },
+      sizePricing: {
+        S: {
+          skuCode: 'S',
+          chinaPriceCny: 310,
+          originalCnyPrice: 365,
+          shippingBdt: 340,
+          serviceChargeBdt: 220,
+          estimatedDelivery: '10–14 Days (Air Cargo)',
+          measurement: 'Chest 104 cm · Shoulder 44 cm · Length 106 cm (48–58 kg)',
+          specs: [{ label: 'Tailored Fit', value: 'Size S — Chest 104 cm, Sleeve 59 cm, Length 106 cm' }],
+        },
+        M: {
+          skuCode: 'M',
+          chinaPriceCny: 320,
+          originalCnyPrice: 378,
+          shippingBdt: 340,
+          serviceChargeBdt: 220,
+          estimatedDelivery: '10–14 Days (Air Cargo)',
+          stockDelta: -4,
+          measurement: 'Chest 108 cm · Shoulder 46 cm · Length 109 cm (58–68 kg)',
+          specs: [{ label: 'Tailored Fit', value: 'Size M — Chest 108 cm, Sleeve 61 cm, Length 109 cm' }],
+        },
+        L: {
+          skuCode: 'L',
+          chinaPriceCny: 335,
+          originalCnyPrice: 395,
+          shippingBdt: 360,
+          serviceChargeBdt: 220,
+          estimatedDelivery: '10–14 Days (Air Cargo)',
+          stockDelta: -9,
+          measurement: 'Chest 114 cm · Shoulder 48 cm · Length 112 cm (68–78 kg)',
+          specs: [{ label: 'Tailored Fit', value: 'Size L — Chest 114 cm, Sleeve 62.5 cm, Length 112 cm' }],
+        },
+        XL: {
+          skuCode: 'XL',
+          chinaPriceCny: 350,
+          originalCnyPrice: 412,
+          shippingBdt: 380,
+          serviceChargeBdt: 230,
+          estimatedDelivery: '10–14 Days (Air Cargo)',
+          stockDelta: -12,
+          measurement: 'Chest 120 cm · Shoulder 50 cm · Length 114 cm (78–88 kg)',
+          specs: [{ label: 'Tailored Fit', value: 'Size XL — Chest 120 cm, Sleeve 64 cm, Length 114 cm' }],
+        },
+      },
+    },
   },
   {
     id: 'll-107',
@@ -323,6 +570,32 @@ export const INITIAL_PRODUCTS = [
       { label: 'Color Temp', value: '3-Step Stepless Touch Dimming (2700K–4000K)' },
       { label: 'Materials', value: 'Spun Aluminum Shade + Brushed Brass Pillar' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Emerald & Brass': {
+          image: '/images/table-lamp.jpg',
+          skuCode: 'EB',
+          stock: 28,
+          finishNote: 'Satin Emerald Spun Dome + Solid Brushed Brass Base',
+        },
+        'Ivory & Brass': {
+          image: '/images/variants/table-lamp-ivory.jpg',
+          skuCode: 'IB',
+          stock: 19,
+          finishNote: 'Warm Pearl Ivory Dome + Solid Brushed Brass Base',
+        },
+      },
+      sizePricing: {
+        '28 cm Table Edition': {
+          skuCode: '28CM',
+          chinaPriceCny: 215,
+          originalCnyPrice: 260,
+          shippingBdt: 360,
+          serviceChargeBdt: 200,
+          measurement: 'Height 28 cm × Shade Ø 18 cm · Base Ø 11 cm',
+        },
+      },
+    },
   },
   {
     id: 'll-108',
@@ -368,6 +641,43 @@ export const INITIAL_PRODUCTS = [
       { label: 'Water Resistance', value: '5ATM Swim-Proof' },
       { label: 'Compatibility', value: 'iOS & Android Global App' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Forest Strap / Champagne': {
+          image: '/images/smartwatch.jpg',
+          skuCode: 'FC',
+          stock: 19,
+          finishNote: 'Deep Forest Fluoroelastomer Strap + Champagne Titanium Bezel',
+        },
+        'Pearl Ivory / Silver': {
+          image: '/images/variants/smartwatch-ivory.jpg',
+          skuCode: 'PS',
+          stock: 12,
+          finishNote: 'Soft Pearl Ivory Strap + Brushed Silver-Champagne Bezel',
+        },
+      },
+      sizePricing: {
+        '42mm Case': {
+          skuCode: '42',
+          chinaPriceCny: 340,
+          originalCnyPrice: 390,
+          shippingBdt: 290,
+          serviceChargeBdt: 200,
+          measurement: '42mm Slim Titanium Case · Fits 135–190mm Wrists',
+          specs: [{ label: 'Display', value: '1.32" 60Hz LTPO AMOLED (1200 nits)' }],
+        },
+        '46mm Case': {
+          skuCode: '46',
+          chinaPriceCny: 375,
+          originalCnyPrice: 430,
+          shippingBdt: 310,
+          serviceChargeBdt: 200,
+          stockDelta: -4,
+          measurement: '46mm Titanium Case · Extended 18-Day Battery',
+          specs: [{ label: 'Display', value: '1.43" 60Hz LTPO AMOLED + 18-Day Battery' }],
+        },
+      },
+    },
   },
   {
     id: 'll-109',
@@ -413,6 +723,45 @@ export const INITIAL_PRODUCTS = [
       { label: 'Wheels', value: '360° Silent Dual-Spinner Casters' },
       { label: 'Weight', value: '3.2 kg (20" Cabin)' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Warm Ivory / Tan': {
+          image: '/images/carryon-suitcase.jpg',
+          skuCode: 'WI',
+          stock: 11,
+          finishNote: 'Warm Ivory Shell + Tan Saddle Handle & Silver Corner Guards',
+        },
+        'Deep Forest / Tan': {
+          image: '/images/variants/carryon-suitcase-forest.jpg',
+          skuCode: 'DF',
+          chinaDeltaCny: 15,
+          stock: 7,
+          finishNote: 'Deep Forest Emerald Shell + Tan Saddle Handle & Silver Guards',
+        },
+      },
+      sizePricing: {
+        '20" International Cabin': {
+          skuCode: '20',
+          chinaPriceCny: 490,
+          originalCnyPrice: 580,
+          shippingBdt: 850,
+          serviceChargeBdt: 300,
+          estimatedDelivery: '25–35 Days (Sea Freight)',
+          measurement: '55 × 36 × 23 cm · 38L Capacity · 3.2 kg Overhead Cabin Approved',
+        },
+        '24" Check-In': {
+          skuCode: '24',
+          chinaPriceCny: 620,
+          originalCnyPrice: 735,
+          shippingBdt: 1150,
+          serviceChargeBdt: 350,
+          estimatedDelivery: '25–35 Days (Sea Freight)',
+          stockDelta: -3,
+          measurement: '66 × 45 × 27 cm · 68L Extended Travel Capacity · 4.1 kg',
+          specs: [{ label: 'Weight', value: '4.1 kg (24" Medium Check-In · 68L)' }],
+        },
+      },
+    },
   },
   {
     id: 'll-110',
@@ -458,6 +807,23 @@ export const INITIAL_PRODUCTS = [
       { label: 'Charging', value: 'Magnetic Satin-Lined Cradle (USB-C)' },
       { label: 'Safety', value: 'CE & RoHS Certified' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Pearl Gold': {
+          image: '/images/facial-device.jpg',
+          skuCode: 'PG',
+          stock: 26,
+          finishNote: 'Warm Pearl Ceramic Shell + 24K-Tone Alloy Rollers',
+        },
+        'Emerald Accent': {
+          image: '/images/facial-device.jpg',
+          skuCode: 'EA',
+          chinaDeltaCny: 10,
+          stock: 13,
+          finishNote: 'Emerald Gift Edition Satin Case + Rose-Gold Dock Accent',
+        },
+      },
+    },
   },
   {
     id: 'll-111',
@@ -502,6 +868,33 @@ export const INITIAL_PRODUCTS = [
       { label: 'Silk Weight', value: '22 Momme Mulberry Charmeuse' },
       { label: 'Stock Location', value: 'Banani Hub, Dhaka (Ready Stock)' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Primary Emerald': {
+          image: '/images/silk-scarf.jpg',
+          skuCode: 'PE',
+          stock: 9,
+          finishNote: 'Primary Emerald Charmeuse Silk Trio',
+        },
+        'Warm Ivory': {
+          image: '/images/variants/silk-scarf-ivory.jpg',
+          skuCode: 'WI',
+          stock: 7,
+          finishNote: 'Warm Ivory Charmeuse Silk Trio',
+        },
+      },
+      sizePricing: {
+        'Queen Set': {
+          skuCode: 'QN',
+          chinaPriceCny: 165,
+          originalCnyPrice: 195,
+          shippingBdt: 250,
+          serviceChargeBdt: 180,
+          estimatedDelivery: '1–2 Days (Dhaka Ready Stock)',
+          measurement: '51 × 76 cm Envelope Pillowcase + Contoured Sleep Mask + Scrunchie',
+        },
+      },
+    },
   },
   {
     id: 'll-112',
@@ -546,5 +939,41 @@ export const INITIAL_PRODUCTS = [
       { label: 'Capacity', value: '150ml per cup' },
       { label: 'Kiln Temp', value: '1,300°C Stoneware' },
     ],
+    variantOptions: {
+      colorMedia: {
+        'Celadon Emerald': {
+          image: '/images/ceramic-teaset.jpg',
+          skuCode: 'CE',
+          stock: 5,
+          finishNote: 'Celadon Emerald Ice-Crackle Mineral Glaze',
+        },
+        'Warm Ivory': {
+          image: '/images/variants/ceramic-teaset-ivory.jpg',
+          skuCode: 'WI',
+          stock: 8,
+          finishNote: 'Warm Ivory Cream Crackle Stoneware Glaze',
+        },
+      },
+      sizePricing: {
+        'Set of 2 Cups': {
+          skuCode: '2PC',
+          chinaPriceCny: 180,
+          originalCnyPrice: 210,
+          shippingBdt: 300,
+          serviceChargeBdt: 200,
+          measurement: '2 × 150ml Hand-Glazed Espresso/Tea Cups',
+        },
+        'Set of 4 Cups': {
+          skuCode: '4PC',
+          chinaPriceCny: 315,
+          originalCnyPrice: 370,
+          shippingBdt: 390,
+          serviceChargeBdt: 230,
+          stockDelta: -1,
+          measurement: '4 × 150ml Collector Hosting Set in Gift Crate',
+          specs: [{ label: 'Capacity', value: '4 × 150ml Cups (Collector Crate)' }],
+        },
+      },
+    },
   },
 ];

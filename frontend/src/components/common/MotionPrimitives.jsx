@@ -28,7 +28,7 @@ export function RevealSection({ children, className, delay = 0, yOffset = 22 }) 
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -63,7 +63,7 @@ export function StaggerGrid({ children, className, stagger = 0.05 }) {
       custom={stagger}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 'some' }}
       className={className}
     >
       {children}

@@ -828,8 +828,8 @@
 .skr-flip {
   position: relative;
   flex: none;
-  width: 11.5rem;
-  height: 2.85rem;
+  width: 8.75rem;
+  height: 2.125rem;
   perspective: 520px;
   border-radius: 999px;
 }
@@ -840,6 +840,14 @@
   inset: 0;
   transform-style: preserve-3d;
   will-change: transform;
+}
+
+.skr-air {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skr-flip:not(:disabled):not([data-go]):hover .skr-air {
+  transform: translateY(-1.5px);
 }
 
 .skr-deck {
@@ -858,23 +866,69 @@
 .skr-face-top {
   display: grid;
   place-items: center;
-  background: linear-gradient(180deg, #167659, #0f5c45);
+  padding: 0 11px;
+  background: linear-gradient(135deg, #167a5c 0%, #0f5c45 55%, #0c4736 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: #ffffff;
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1.5px 0 rgba(8, 35, 28, 0.32),
+    0 5px 14px -5px rgba(15, 92, 69, 0.45);
+  transition: filter 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.skr-face-inner {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.skr-face-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.24) 50%, transparent 78%);
+  transform: translateX(-115%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.skr-flip:not(:disabled):hover .skr-face-top {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 0 rgba(8, 35, 28, 0.28),
+    0 8px 18px -5px rgba(15, 92, 69, 0.55);
+}
+
+.skr-flip:not(:disabled):hover .skr-face-top::after {
+  transform: translateX(115%);
 }
 
 .skr-flip--dark .skr-face-top {
-  background: linear-gradient(180deg, #27584c, #183d35);
+  background: linear-gradient(135deg, #27584c 0%, #183d35 60%, #122e28 100%);
 }
 
 .skr-face-top.is-active {
-  background: linear-gradient(180deg, #f59c42, #e57c16);
+  background: linear-gradient(135deg, #f8a147 0%, #f28c28 55%, #dc7110 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1.5px 0 rgba(143, 66, 0, 0.28),
+    0 5px 14px -5px rgba(242, 140, 40, 0.52);
+}
+
+.skr-flip:not(:disabled):hover .skr-face-top.is-active {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 0 rgba(143, 66, 0, 0.25),
+    0 8px 18px -5px rgba(242, 140, 40, 0.62);
 }
 
 .skr-face-bot {
@@ -888,28 +942,34 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.72;
+  opacity: 0.78;
 }
 
 .skr-truck {
   position: absolute;
-  top: 18%;
-  bottom: 18%;
-  width: 11%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, #b9b9bd, #f1f1f3 50%, #9d9da2);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  top: 22%;
+  bottom: 22%;
+  width: 7%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d7b778, #f7e6bd 50%, #c69f58);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
 .skr-shadow {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: -8px;
-  height: 8px;
+  left: 14%;
+  right: 14%;
+  bottom: -5px;
+  height: 5px;
   border-radius: 50%;
-  background: rgba(24, 61, 53, 0.26);
+  background: rgba(15, 92, 69, 0.22);
   filter: blur(4px);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.skr-flip:not(:disabled):not([data-go]):hover .skr-shadow {
+  transform: scaleX(0.92);
+  opacity: 0.75;
 }
 
 .skr-flip[data-go='on'] .skr-air,
@@ -1403,18 +1463,45 @@
 
 /* ================= BELOW-THE-FOLD EDITORIAL SECTIONS ================= */
 .sk-tick {
+  position: relative;
+  z-index: 10;
   overflow: hidden;
-  background: #0f5c45;
-  color: #ffffff;
-  padding: 13px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  border-bottom: 1px solid rgba(24, 61, 53, 0.15);
+  padding: 14px 0;
+  color: #183d35;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(242, 236, 226, 0.36) 50%,
+    rgba(255, 255, 255, 0.5) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+  border-top: 1px solid rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid rgba(24, 61, 53, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(15, 92, 69, 0.08),
+    0 14px 32px -18px rgba(24, 61, 53, 0.2);
+}
+
+.sk-tick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 180% at 16% 50%, rgba(15, 92, 69, 0.13), transparent 72%),
+    radial-gradient(38% 180% at 84% 50%, rgba(242, 140, 40, 0.13), transparent 72%),
+    linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.55) 48%, transparent 68%);
 }
 
 .sk-tick-in {
+  position: relative;
+  z-index: 1;
   display: flex;
   width: max-content;
   animation: sk-tick 38s linear infinite;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .sk-tick-in > span {
@@ -1603,6 +1690,7 @@
   position: absolute;
   left: 50%;
   bottom: 12px;
+  z-index: 4;
   padding: 6px 11px;
   border-radius: 999px;
   background: #183d35;
@@ -1612,10 +1700,24 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
+  cursor: pointer;
   transform: translateX(-50%);
   translate: 0 8px;
   opacity: 0;
-  transition: opacity 0.3s, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: opacity 0.3s, translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s;
+}
+
+.sk-tile-see:hover {
+  background: #0f5c45;
+}
+
+.sk-tile-see.is-active {
+  background: #f28c28;
+}
+
+.sk-tile-see:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 @media (hover: hover) and (pointer: fine) {

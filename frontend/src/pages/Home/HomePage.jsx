@@ -1,86 +1,41 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  Check,
-  Copy,
-  Link2,
-  RotateCcw,
-  RotateCw,
-  Sparkles,
-  Star,
-} from 'lucide-react';
-import { useCart, useStore, useToast } from '@/hooks';
+import { Link } from 'react-router-dom';
+import { ArrowRight, RotateCw } from 'lucide-react';
+import { useCart, useStore } from '@/hooks';
 import { useShowcase } from '@/context/ShowcaseContext';
 import { HeroBanner } from '@/components/layout/HeroBanner';
 import { FlipAddButton } from '@/components/home/FlipAddButton';
-import { MarketplaceTicker } from '@/components/home/MarketplaceTicker';
-import { SmartImportCalculator } from '@/components/home/SmartImportCalculator';
-import { LogisticsCorridorSection } from '@/components/home/LogisticsCorridorSection';
-import { CategoryCard } from '@/components/categories/CategoryCard';
-import { RevealSection } from '@/components/common/MotionPrimitives';
+import { SmartSourcingHubs } from '@/components/home/SmartSourcingHubs';
 import { BRAND } from '@/constants/brand';
 import { calculateImportBreakdown, formatBdt, formatCny } from '@/utils/currency';
 import { cn } from '@/utils/cn';
-
-const LINEUP_TABS = [
-  { id: 'all', label: 'Featured Lineup' },
-  {
-    id: 'fashion',
-    label: 'Silk & Leather',
-    categoryIds: ['cat-silk-apparel', 'cat-leather-bags'],
-  },
-  {
-    id: 'tech',
-    label: 'Tech & Beauty',
-    categoryIds: ['cat-audio-tech', 'cat-beauty-wellness'],
-  },
-  {
-    id: 'home',
-    label: 'Ceramics & Home',
-    categoryIds: ['cat-home-ceramics', 'cat-coffee-living'],
-  },
-  { id: 'offers', label: 'Special Offers' },
-];
-
-const SAMPLE_URLS = [
-  { label: 'Taobao Silk Link', url: 'https://item.taobao.com/item.htm?id=784920381920' },
-  { label: '1688 Wholesale Link', url: 'https://detail.1688.com/offer/762910482910.html' },
-  { label: 'Tmall Flagship Link', url: 'https://detail.tmall.com/item.htm?id=791038472910' },
-];
 
 const WORKFLOW_STEPS = [
   {
     n: '01',
     title: 'Direct China Sourcing',
     image: '/images/silk-scarf.jpg',
-    desc: 'Procured straight from verified Hangzhou silk mills, Shenzhen acoustic labs, Tmall flagships, and 1688 manufacturers.',
+    desc: 'Procured straight from verified Hangzhou silk mills, Shenzhen acoustic labs, and Tmall flagships.',
   },
   {
     n: '02',
-    title: 'Guangzhou QC & Armor',
+    title: 'Guangzhou QC & Packing',
     image: '/images/logistics-banner.jpg',
-    desc: 'Every parcel is unboxed, inspected under photo verification, and reinforced with double-foam export repacking before takeoff.',
+    desc: 'Each order is inspected at our Guangzhou hub and reinforced with export-grade protection.',
   },
   {
     n: '03',
     title: 'Air Express to Dhaka',
     image: '/images/carryon-suitcase.jpg',
-    desc: 'Consolidated air manifest delivers in 7–10 days with transparent customs and 10-stage live doorstep tracking across Bangladesh.',
+    desc: 'Direct air delivery in 7–10 days with upfront customs and live tracking to your door.',
   },
 ];
 
 export function HomePage() {
-  const { products, categories, reviews, currency } = useStore();
+  const { products, currency } = useStore();
   const { items, addToCart, removeFromCart } = useCart();
   const { inspectPieceOnWall, flyProductToCart } = useShowcase();
-  const { showToast } = useToast();
-  const navigate = useNavigate();
 
-  const [lineupTab, setLineupTab] = useState('all');
-  const [quickUrl, setQuickUrl] = useState('');
-  const [reviewCity, setReviewCity] = useState('All');
-  const [copiedCode, setCopiedCode] = useState(false);
   const [tileAngles, setTileAngles] = useState({});
   const [tileDraggingId, setTileDraggingId] = useState(null);
 
@@ -91,26 +46,9 @@ export function HomePage() {
 
   const published = useMemo(() => products.filter((p) => p.isPublished), [products]);
   const wallProductIds = useMemo(() => published.slice(0, 5).map((p) => p.id), [published]);
+  const featuredLineup = useMemo(() => published.slice(0, 10), [published]);
 
-  const filteredLineup = useMemo(() => {
-    if (lineupTab === 'offers') {
-      const offers = published.filter((p) => p.isSpecialOffer);
-      return (offers.length ? offers : published).slice(0, 10);
-    }
-    const tab = LINEUP_TABS.find((t) => t.id === lineupTab);
-    if (tab?.categoryIds) {
-      return published.filter((p) => tab.categoryIds.includes(p.categoryId)).slice(0, 10);
-    }
-    return published.slice(0, 10);
-  }, [lineupTab, published]);
-
-  const publishedReviews = reviews.filter((r) => r.status === 'Published');
-  const filteredReviews =
-    reviewCity === 'All'
-      ? publishedReviews
-      : publishedReviews.filter((r) => r.city.toLowerCase().includes(reviewCity.toLowerCase()));
-
-  // Smooth eased parallax drift on the Lookbook hero photo (Slab template mechanic)
+  // Smooth eased parallax drift on the Lookbook hero photo
   useEffect(() => {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     let cur = 0;
@@ -137,18 +75,8 @@ export function HomePage() {
     setTileAngles((prev) => ({ ...prev, [productId]: (prev[productId] || 0) + deg }));
   };
 
-  const rotateAllLineupTiles = (deg) => {
-    setTileAngles((prev) => {
-      const next = { ...prev };
-      filteredLineup.forEach((p) => {
-        next[p.id] = (next[p.id] || 0) + deg;
-      });
-      return next;
-    });
-  };
-
   const handleTilePointerDown = (productId, e) => {
-    if (e.target.closest('.sk-tile-spin')) return;
+    if (e.target.closest('.sk-tile-spin, .sk-tile-see')) return;
     if (e.button && e.button !== 0) return;
     tileDragRef.current = {
       id: productId,
@@ -209,32 +137,12 @@ export function HomePage() {
     flyProductToCart(product, fromRect);
   };
 
-  const handleCopyCoupon = () => {
-    navigator.clipboard?.writeText('LUXE10').catch(() => {});
-    setCopiedCode(true);
-    window.setTimeout(() => setCopiedCode(false), 1800);
-    showToast({
-      title: 'Promo Code Copied: LUXE10',
-      description: 'Apply at checkout for 10% off China service & consolidated freight.',
-      type: 'success',
-    });
-  };
-
-  const handleQuickRequest = (e) => {
-    e.preventDefault();
-    navigate(
-      quickUrl.trim()
-        ? `/request-product?url=${encodeURIComponent(quickUrl.trim())}`
-        : '/request-product'
-    );
-  };
-
   return (
     <div className="sk-root pb-8">
-      {/* 1. 100svh Interactive Arch Display Wall <-> 3D Split-Flap Counter */}
+      {/* 1. Interactive Arch Display Wall <-> 3D Split-Flap Counter */}
       <HeroBanner />
 
-      {/* 2. High-Impact Emerald & Tangerine Marquee Ticker */}
+      {/* 2. Translucent Liquid Glass Marquee Strip */}
       <div className="sk-tick" aria-hidden="true">
         <div className="sk-tick-in">
           {[0, 1].map((k) => (
@@ -250,104 +158,18 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* 3. Compact Smart Colorful Category Hubs (Icon-based) */}
-      <RevealSection className="sk-sec !pb-8 sm:!pb-10">
-        <div className="container">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
-            <div>
-              <span className="sk-eyebrow">Curated China Hubs · {categories.length} Departments</span>
-              <h2
-                className="mt-1.5 text-2xl sm:text-3xl font-black uppercase tracking-tight text-forest"
-                style={{ fontFamily: 'var(--sk-display)' }}
-              >
-                Shop by Sourcing Hub
-              </h2>
-            </div>
-            <Link
-              to="/categories"
-              className="group inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-emeraldBrand hover:text-tangerine transition-colors"
-            >
-              <span>All Departments</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
+      {/* 3. Compact Button-Sized Category Hubs */}
+      <SmartSourcingHubs />
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
-            {categories.slice(0, 7).map((cat, idx) => (
-              <CategoryCard
-                key={cat.id}
-                category={cat}
-                index={idx}
-                productCount={published.filter((p) => p.categoryId === cat.id).length}
-              />
-            ))}
-          </div>
-        </div>
-      </RevealSection>
-
-      {/* 4. THE LINEUP — 5-Column Arched Showcase Grid with 3D Flip Buttons */}
+      {/* 4. THE LINEUP — Clean 5-Column Arched Showcase Grid */}
       <section id="sk-lineup" className="sk-sec !pt-6">
         <div className="container">
-          <div className="sk-head">
-            <div>
-              <span className="sk-eyebrow">
-                The Lineup · {String(filteredLineup.length).padStart(2, '0')} Pieces
-              </span>
-              <h2 className="sk-h2">Curated in China. Delivered to Dhaka.</h2>
-            </div>
-            <div className="space-y-4">
-              <p className="sk-lede">
-                Every piece carries upfront China factory cost, daily CNY-to-BDT conversion, air
-                express shipping, and Guangzhou QC inspection before it flies to Bangladesh.
-              </p>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap gap-1.5">
-                  {LINEUP_TABS.map((tab) => {
-                    const active = lineupTab === tab.id;
-                    return (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => setLineupTab(tab.id)}
-                        className={cn(
-                          'rounded-full px-3.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.14em] border transition-colors',
-                          active
-                            ? 'bg-forest text-white border-forest'
-                            : 'bg-ivory/80 text-forest/75 border-borderGray hover:border-emeraldBrand'
-                        )}
-                      >
-                        {tab.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="inline-flex items-center gap-1 rounded-full border border-borderGray bg-ivory/80 p-1">
-                  <button
-                    type="button"
-                    onClick={() => rotateAllLineupTiles(-180)}
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-forest hover:bg-forest hover:text-white transition-colors"
-                    title="Rotate all lineup cards left"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    <span>Left</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => rotateAllLineupTiles(180)}
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-forest hover:bg-forest hover:text-white transition-colors"
-                    title="Rotate all lineup cards right"
-                  >
-                    <span>Right</span>
-                    <RotateCw className="h-3 w-3" />
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div className="mb-7 sm:mb-12 max-w-3xl">
+            <h2 className="sk-h2">Curated in China. Delivered to Dhaka.</h2>
           </div>
 
           <div className="sk-grid">
-            {filteredLineup.map((product, tileIdx) => {
+            {featuredLineup.map((product, tileIdx) => {
               const breakdown = calculateImportBreakdown({
                 chinaPriceCny: product.chinaPriceCny,
                 exchangeRate: currency.cnyToBdtRate,
@@ -392,7 +214,6 @@ export function HomePage() {
                         '--spin-delay': `${tileIdx * 45}ms`,
                       }}
                     >
-                      {/* Front Face */}
                       {wallIdx !== -1 ? (
                         <button
                           type="button"
@@ -421,31 +242,48 @@ export function HomePage() {
                           <span className="sk-tile-see">Inspect on Wall</span>
                         </button>
                       ) : (
-                        <Link
-                          to={`/products/${product.id}`}
-                          onClick={(e) => {
-                            if (suppressTileClickRef.current) e.preventDefault();
-                          }}
+                        <div
                           className={cn(
-                            'sk-tile-face sk-tile-face--front block',
+                            'sk-tile-face sk-tile-face--front',
                             showingBack ? 'pointer-events-none' : 'pointer-events-auto'
                           )}
-                          tabIndex={showingBack ? -1 : 0}
-                          aria-label={`View ${product.name}`}
                         >
-                          <img
-                            src={product.images?.[0]}
-                            alt={product.name}
-                            loading="lazy"
-                            draggable={false}
-                          />
-                          {product.discountPercent > 0 && (
-                            <span className="absolute left-3 top-3 rounded-full bg-tangerine px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-sm">
-                              -{product.discountPercent}%
-                            </span>
-                          )}
-                          <span className="sk-tile-see">View Details →</span>
-                        </Link>
+                          <Link
+                            to={`/products/${product.id}`}
+                            onClick={(e) => {
+                              if (suppressTileClickRef.current) e.preventDefault();
+                            }}
+                            className="block h-full w-full"
+                            tabIndex={showingBack ? -1 : 0}
+                            aria-label={`View ${product.name}`}
+                          >
+                            <img
+                              src={product.images?.[0]}
+                              alt={product.name}
+                              loading="lazy"
+                              draggable={false}
+                            />
+                            {product.discountPercent > 0 && (
+                              <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-tangerine px-2.5 py-0.5 text-[10px] font-extrabold text-white shadow-sm">
+                                -{product.discountPercent}%
+                              </span>
+                            )}
+                          </Link>
+
+                          <button
+                            type="button"
+                            disabled={isOut}
+                            tabIndex={showingBack ? -1 : 0}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (suppressTileClickRef.current || isOut) return;
+                              handleToggleCart(product, e.currentTarget.getBoundingClientRect());
+                            }}
+                            className={cn('sk-tile-see', inCart && 'is-active')}
+                          >
+                            {isOut ? 'Out of Stock' : inCart ? 'In Your Cart' : 'Add to Cart'}
+                          </button>
+                        </div>
                       )}
 
                       {/* Back Spec Face */}
@@ -508,14 +346,10 @@ export function HomePage() {
                   </div>
 
                   <p className="text-[11px] font-bold uppercase tracking-wider text-charcoal/55 tabular-nums">
-                    {formatCny(product.chinaPriceCny)} Factory · {product.estimatedDelivery}
+                    {formatCny(product.chinaPriceCny)} · {product.estimatedDelivery}
                   </p>
 
-                  <p className="text-xs leading-relaxed text-charcoal/70 line-clamp-2 min-h-[2.4em]">
-                    {product.description}
-                  </p>
-
-                  <div className="mt-auto pt-2 flex items-center justify-between gap-2">
+                  <div className="mt-auto pt-1.5 flex items-center justify-start gap-2">
                     <FlipAddButton
                       inCart={inCart}
                       disabled={isOut}
@@ -523,7 +357,6 @@ export function HomePage() {
                       idleLabel="Add to Cart"
                       activeLabel="In Your Cart"
                       onToggle={(rect) => handleToggleCart(product, rect)}
-                      className="w-full max-w-[11rem] h-10"
                     />
                   </div>
                 </article>
@@ -543,7 +376,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. THE WORKFLOW + BIG ARCHITECTURAL STATS */}
+      {/* 5. THE WORKFLOW + ARCHITECTURAL STATS */}
       <section id="sk-workflow" className="sk-sec sk-sec--alt">
         <div className="container">
           <div className="sk-head">
@@ -591,21 +424,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. SMART DIGITAL TOOLS: CNY->BDT CALCULATOR + 10-STAGE TRACKER + MARKETPLACES */}
-      <section className="sk-sec space-y-12">
-        <MarketplaceTicker />
-
-        <div id="import-calculator" className="container scroll-mt-24">
-          <SmartImportCalculator />
-        </div>
-
-        <div className="container">
-          <LogisticsCorridorSection />
-        </div>
-      </section>
-
-      {/* 7. LOOKBOOK + CUSTOM SOURCING REQUEST PARALLAX */}
-      <section id="sk-lookbook" className="sk-sec sk-sec--alt">
+      {/* 6. LOOKBOOK PARALLAX */}
+      <section id="sk-lookbook" className="sk-sec">
         <div className="container">
           <div className="sk-look">
             <div ref={lookRef} className="sk-frame">
@@ -620,44 +440,20 @@ export function HomePage() {
 
             <div className="sk-look-side">
               <div className="space-y-4">
-                <span className="sk-eyebrow">Lookbook · Custom Sourcing Desk</span>
-                <h2 className="sk-h2 sk-h2--sm">Paste any China link. We handle the rest.</h2>
+                <span className="sk-eyebrow">Lookbook · Custom Sourcing</span>
+                <h2 className="sk-h2 sk-h2--sm">Shop China directly.</h2>
                 <p className="sk-lede sk-lede--left">
-                  Found an item on 1688, Taobao, Tmall, or JD.com? Drop the URL below and receive an
-                  exact Dhaka landed BDT quotation within 2 hours.
+                  Looking for an item on 1688, Taobao, Tmall, or JD.com? Send any product link to
+                  our sourcing desk for an exact Dhaka landed price.
                 </p>
 
-                <form onSubmit={handleQuickRequest} className="space-y-2.5 pt-1">
-                  <div className="relative">
-                    <Link2 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-emeraldBrand" />
-                    <input
-                      type="url"
-                      value={quickUrl}
-                      onChange={(e) => setQuickUrl(e.target.value)}
-                      placeholder="https://detail.1688.com/offer/..."
-                      className="h-11 w-full rounded-xl border border-forest/20 bg-white pl-10 pr-4 text-xs sm:text-sm text-forest placeholder:text-charcoal/45 focus:border-emeraldBrand focus:outline-none"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {SAMPLE_URLS.map((s) => (
-                      <button
-                        key={s.label}
-                        type="button"
-                        onClick={() => setQuickUrl(s.url)}
-                        className="rounded-full border border-forest/15 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-forest hover:border-tangerine hover:text-tangerine-700 transition-colors"
-                      >
-                        {s.label}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    type="submit"
-                    className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-forest px-5 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-emeraldBrand transition-colors"
-                  >
-                    <Sparkles className="h-3.5 w-3.5 text-tangerine" />
-                    <span>Request Exact Quote</span>
-                  </button>
-                </form>
+                <Link
+                  to="/request-product"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-forest px-5 text-xs font-extrabold uppercase tracking-[0.16em] text-white hover:bg-emeraldBrand transition-colors"
+                >
+                  <span>Request Any Product</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
 
               <div className="sk-ollie">
@@ -672,8 +468,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. ABOUT + BANGLADESH BUYER REVIEWS + PROMO PRIVILEGE */}
-      <section id="sk-about" className="sk-sec">
+      {/* 7. ABOUT */}
+      <section id="sk-about" className="sk-sec sk-sec--alt">
         <div className="container">
           <div className="sk-about">
             <div className="sk-about-img">
@@ -690,79 +486,20 @@ export function HomePage() {
               <p className="sk-lede sk-lede--left">
                 Luxe &amp; Loom is Bangladesh&apos;s international China import storefront built for
                 complete price honesty — every item shows factory CNY, daily BDT conversion, air
-                express shipping, and customs-cleared service upfront.
+                express shipping, and customs-cleared delivery upfront.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={handleCopyCoupon}
-                  className="inline-flex items-center gap-2 rounded-full bg-tangerine px-4 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-white hover:brightness-105 transition"
-                >
-                  {copiedCode ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copiedCode ? 'Copied LUXE10!' : 'Privilege Code: LUXE10'}</span>
-                </button>
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="inline-flex items-center gap-2 border-b-2 border-tangerine pb-1 text-sm sm:text-base font-bold text-forest hover:text-emeraldBrand transition-colors"
+              >
+                <span>{BRAND.email}</span>
+                <span aria-hidden="true">→</span>
+              </a>
 
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="inline-flex items-center gap-2 border-b-2 border-tangerine pb-1 text-sm sm:text-base font-bold text-forest hover:text-emeraldBrand transition-colors"
-                >
-                  <span>{BRAND.email}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-
-              {/* Verified Buyer Review Selector */}
-              <div className="pt-4 border-t border-borderGray space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10.5px] font-extrabold uppercase tracking-[0.18em] text-charcoal/60">
-                    Trusted across Bangladesh ({filteredReviews.length} verified reviews)
-                  </span>
-                  <div className="flex items-center gap-1">
-                    {['All', 'Dhaka', 'Chattogram', 'Sylhet'].map((city) => (
-                      <button
-                        key={city}
-                        type="button"
-                        onClick={() => setReviewCity(city)}
-                        className={cn(
-                          'rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider border transition-colors',
-                          reviewCity === city
-                            ? 'bg-emeraldBrand text-white border-emeraldBrand'
-                            : 'bg-ivory text-forest border-borderGray hover:border-emeraldBrand'
-                        )}
-                      >
-                        {city}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {(filteredReviews.length ? filteredReviews : publishedReviews)
-                    .slice(0, 2)
-                    .map((rev) => (
-                      <div
-                        key={rev.id}
-                        className="rounded-2xl border border-borderGray bg-ivory/60 p-4 space-y-2"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-extrabold text-forest">{rev.customer}</span>
-                          <span className="inline-flex items-center gap-0.5 text-tangerine">
-                            {Array.from({ length: rev.rating }).map((_, idx) => (
-                              <Star key={idx} className="h-3 w-3 fill-tangerine" />
-                            ))}
-                          </span>
-                        </div>
-                        <p className="text-xs text-charcoal/80 leading-relaxed">
-                          &ldquo;{rev.comment}&rdquo;
-                        </p>
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-emeraldBrand">
-                          {rev.city} · Verified Import
-                        </span>
-                      </div>
-                    ))}
-                </div>
-              </div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal/50 pt-1">
+                Serving Dhaka · Chattogram · Sylhet · Rajshahi
+              </p>
             </div>
           </div>
         </div>

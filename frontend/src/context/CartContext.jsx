@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { storageService } from '@/services/storageService';
 import { useStoreContext } from '@/context/StoreContext';
 import { calculateImportBreakdown } from '@/utils/currency';
+import { resolveProductVariant } from '@/utils/variants';
 
 const CartContext = createContext(null);
 
@@ -25,6 +26,7 @@ export function CartProvider({ children }) {
     const color = options.color || product.colors?.[0]?.name || 'Default';
     const quantity = Math.max(1, Number(options.quantity) || 1);
     const key = `${product.id}__${size}__${color}`;
+    const resolved = resolveProductVariant(product, size, color);
 
     setItems((prev) => {
       const existing = prev.find((item) => item.key === key);
@@ -39,12 +41,18 @@ export function CartProvider({ children }) {
           key,
           productId: product.id,
           slug: product.slug,
+          sku: options.sku || resolved?.sku || product.sku,
           name: product.name,
-          image: product.images?.[0] || '/images/silk-scarf.jpg',
-          chinaPriceCny: product.chinaPriceCny,
-          shippingBdt: product.shippingBdt ?? 300,
-          serviceChargeBdt: product.serviceChargeBdt ?? 200,
-          estimatedDelivery: product.estimatedDelivery || '10–14 Days',
+          image: options.image || resolved?.activeImage || product.images?.[0] || '/images/silk-scarf.jpg',
+          chinaPriceCny: options.chinaPriceCny ?? resolved?.chinaPriceCny ?? product.chinaPriceCny,
+          shippingBdt: options.shippingBdt ?? resolved?.shippingBdt ?? product.shippingBdt ?? 300,
+          serviceChargeBdt:
+            options.serviceChargeBdt ?? resolved?.serviceChargeBdt ?? product.serviceChargeBdt ?? 200,
+          estimatedDelivery:
+            options.estimatedDelivery ||
+            resolved?.estimatedDelivery ||
+            product.estimatedDelivery ||
+            '10–14 Days',
           size,
           color,
           quantity,

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Check, ShoppingBag } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 /**
@@ -60,7 +61,14 @@ export function FlipAddButton({
       <span className="skr-air">
         <span className="skr-deck">
           <span className={cn('skr-face skr-face-top', labelActive && 'is-active')}>
-            {disabled ? 'Out of Stock' : labelActive ? activeLabel : idleLabel}
+            <span className="skr-face-inner">
+              {labelActive ? (
+                <Check className="h-3 w-3 shrink-0" strokeWidth={2.6} />
+              ) : (
+                <ShoppingBag className="h-3 w-3 shrink-0" strokeWidth={2.2} />
+              )}
+              <span>{disabled ? 'Out of Stock' : labelActive ? activeLabel : idleLabel}</span>
+            </span>
           </span>
           <span className="skr-face skr-face-bot" aria-hidden="true">
             <img src={image} alt="" draggable={false} />
